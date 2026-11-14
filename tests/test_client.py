@@ -238,3 +238,12 @@ async def test_search_errors(
 def test_normalize_postal_code_rejects(code: str) -> None:
     with pytest.raises(HydroPannesInvalidPostalCodeError):
         normalize_postal_code(code)
+
+
+async def test_location_not_found_message_leaves_the_number_out(
+    api: FakeApi, client: HydroPannesClient
+) -> None:
+    api.answers.append(_json([]))
+    with pytest.raises(HydroPannesLocationNotFoundError) as excinfo:
+        await client.async_get_payload(LIEU)
+    assert LIEU not in str(excinfo.value)

@@ -131,7 +131,8 @@ class HydroPannesClient:
         if body is _NOT_JSON:
             raise HydroPannesInvalidResponseError("API returned a body that is not JSON")
         if isinstance(body, list) and not body:
-            raise HydroPannesLocationNotFoundError(location_id)
+            # Without the number: callers log this message.
+            raise HydroPannesLocationNotFoundError("No consumption location with this number")
         if not isinstance(body, list) or not isinstance(body[0], dict):
             raise HydroPannesInvalidResponseError(
                 "API returned invalid data format (expected a list of objects)"
